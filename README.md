@@ -15,10 +15,40 @@ pip install sunweather
 
 ---
 
+## Requirements
+
+- **Python**: 3.8 or higher
+- **Dependencies**: Automatically handled by `pip`:
+  - `httpx[http2]`, `tqdm`, `Pillow`, `numpy`
+- **ffmpeg**: Must be installed and available in your system `PATH`.
+
+To install `ffmpeg`:
+
+**Ubuntu/Debian:**
+
+```bash
+sudo apt install ffmpeg
+```
+
+**Termux (Android):**
+
+```bash
+pkg install ffmpeg
+```
+
+**Windows:**
+```ps1
+winget install ffmpeg
+# OR
+choco install ffmpeg
+```
+
+---
+
 ## Usage
 
 ```bash
-python -m sunweather [options]
+sunweather [options]
 ```
 
 ### Basic Examples
@@ -28,19 +58,19 @@ python -m sunweather [options]
 By default, `sunweather` creates a 6-band grid animation as an MP4 using the most recent frames available from NOAA. Uses a fast AVI intermediate to ensure compatibility and re-encodes with `libx264` for better visual quality.
 
 ```bash
-python -m sunweather
+sunweather
 ```
 
 #### Specifying an output filename
 
 ```bash
-python -m sunweather -o sun.mp4
+sunweather -o sun.mp4
 ```
 
 #### Custom framerate
 
 ```bash
-python -m sunweather --fps 12
+sunweather --fps 12
 ```
 
 ---
@@ -72,34 +102,6 @@ python -m sunweather --fps 12
 
 ---
 
-## Requirements
-
-- **Python**: 3.8 or higher
-- **Dependencies**: Automatically handled by `pip`:
-  - `httpx[http2]`, `tqdm`, `Pillow`, `numpy`
-- **ffmpeg**: Must be installed and available in your system `PATH`.
-
-To install `ffmpeg`:
-
-**Ubuntu/Debian:**
-
-```bash
-sudo apt install ffmpeg
-```
-
-**Termux (Android):**
-
-```bash
-pkg install ffmpeg
-```
-
-**Windows:**
-```ps1
-winget install ffmpeg
-# OR
-choco install ffmpeg
-```
----
 
 ## Example Output
 
